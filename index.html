@@ -4,14 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CitySage Self-Hosted Stack</title>
-  <meta name="description" content="A Linear-inspired report on CitySage's self-hosted GCP services and why self-hosting makes sense." />
+  <meta name="description" content="A professional overview of CitySage's self-hosted GCP services and why self-hosting makes sense." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;450;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="grain"></div>
   <header class="nav">
     <a class="brand" href="#top" aria-label="CitySage self-hosted stack">
       <span class="brand-mark">CS</span>
@@ -27,146 +26,201 @@
 
   <main id="top">
     <section class="hero">
-      <div class="eyebrow"><span></span> GCP credits → internal platform</div>
-      <h1>Paid SaaS capability, self-hosted on CitySage infrastructure.</h1>
-      <p class="hero-copy">A clean inventory of the services running behind the CitySage command center: AI workspace, CRM, backend runtime, cloud workspaces, observability, uptime, Docker operations, and Hermes automation.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#services">View services</a>
-        <a class="button ghost" href="#economics">Why this is good</a>
+      <div class="hero-copy-block">
+        <div class="eyebrow"><span></span> GCP credits → internal platform</div>
+        <h1>Self-hosted infrastructure that replaces paid SaaS surface area.</h1>
+        <p class="hero-copy">A professional inventory of the CitySage services running on GCP: AI workspace, CRM, backend runtime, developer workspaces, monitoring, uptime checks, container operations, and Hermes automation.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#services">View stack</a>
+          <a class="button ghost" href="#economics">Why self-host</a>
+        </div>
       </div>
-      <div class="hero-grid" role="list" aria-label="Fleet summary">
-        <div><strong>8</strong><span>self-hosted services</span></div>
-        <div><strong>5</strong><span>GCP VMs tracked</span></div>
-        <div><strong>1</strong><span>command center</span></div>
-        <div><strong>0</strong><span>per-seat SaaS creep</span></div>
-      </div>
+
+      <aside class="dashboard-shell" aria-label="CitySage fleet summary">
+        <div class="shell-chrome"><span></span><span></span><span></span></div>
+        <div class="shell-head">
+          <p>Command center</p>
+          <strong>Live service map</strong>
+        </div>
+        <div class="shell-grid">
+          <div><span>Services</span><strong>8</strong></div>
+          <div><span>GCP VMs</span><strong>5</strong></div>
+          <div><span>Public entrypoint</span><strong>1</strong></div>
+          <div><span>Seat creep</span><strong>0</strong></div>
+        </div>
+        <div class="shell-list">
+          <div><span></span>Internal AI <b>live</b></div>
+          <div><span></span>Twenty CRM <b>live</b></div>
+          <div><span></span>Grafana / Kuma / Portainer <b>live</b></div>
+        </div>
+      </aside>
     </section>
 
-    <section class="panel strip">
+    <section class="intro-panel">
+      <span class="label">Current shape</span>
       <div>
-        <span class="label">Current shape</span>
-        <h2>One command center. Multiple product surfaces.</h2>
+        <h2>One command center. Multiple product surfaces. Clear ownership.</h2>
+        <p>Homepage routes humans. Grafana handles metrics. Uptime Kuma checks availability. Portainer manages Docker. App VMs run the workloads.</p>
       </div>
-      <p>Homepage routes humans. Grafana handles metrics. Uptime Kuma checks availability. Portainer manages Docker. App VMs run the real workloads.</p>
     </section>
 
-    <section id="services" class="services">
+    <section id="services" class="section services">
       <div class="section-head">
         <span class="label">Inventory</span>
         <h2>What is being self-hosted</h2>
-        <p>Each card maps a running service to the SaaS category it replaces and the practical reason it belongs in-house right now.</p>
+        <p>Each service maps to a paid SaaS category that CitySage can avoid or defer while GCP credits cover the infrastructure.</p>
       </div>
       <div class="service-grid">
         <article class="service-card violet">
-  <div class="card-top"><span class="dot"></span><span>Live</span></div>
-  <h3>CitySage Internal AI</h3>
-  <p class="category">AI workspace</p>
-  <p class="why">One private AI surface for the team, with Open WebUI + LiteLLM routing to Azure/Gemini. Provider keys stay server-side; model list, auth, usage and image generation are controlled centrally.</p>
-  <div class="meta"><span>internal-ai-vm · e2-standard-8</span><span>Replaces: ChatGPT Team / enterprise AI portals + LLM gateway tools</span></div>
-  <a href="https://chat.urbandata.my" target="_blank" rel="noreferrer">Open service →</a>
-</article>
-<article class="service-card blue">
-  <div class="card-top"><span class="dot"></span><span>Live</span></div>
-  <h3>Twenty CRM</h3>
-  <p class="category">Customer ops</p>
-  <p class="why">Keeps early sales/customer records in a modern CRM without buying a full SaaS CRM stack before the motion is proven.</p>
-  <div class="meta"><span>CRM deployment</span><span>Replaces: HubSpot / Salesforce-style CRM seats</span></div>
-  <a href="https://crm.urbandata.my/" target="_blank" rel="noreferrer">Open service →</a>
-</article>
-<article class="service-card green">
-  <div class="card-top"><span class="dot"></span><span>Live</span></div>
-  <h3>Daytona</h3>
-  <p class="category">Cloud dev environments</p>
-  <p class="why">Reusable remote workspaces on GCP credits; useful for agents, experiments, and reproducible dev machines without per-seat workspace spend.</p>
-  <div class="meta"><span>daytona-host · e2-standard-4</span><span>Replaces: Hosted cloud workspaces / dev environment platforms</span></div>
-  <a href="https://daytona.urbandata.my" target="_blank" rel="noreferrer">Open service →</a>
-</article>
-<article class="service-card amber">
-  <div class="card-top"><span class="dot"></span><span>Live</span></div>
-  <h3>Convex API + Dashboard</h3>
-  <p class="category">Backend platform</p>
-  <p class="why">Self-hosted backend runtime/dashboard gives control over infra, logs, data locality and experimentation while avoiding vendor lock-in during prototyping.</p>
-  <div class="meta"><span>convex-dev · e2-medium</span><span>Replaces: Managed backend/dev platform spend</span></div>
-  <a href="https://convex.urbandata.my" target="_blank" rel="noreferrer">Open service →</a>
-</article>
-<article class="service-card orange">
-  <div class="card-top"><span class="dot"></span><span>Live</span></div>
-  <h3>Grafana + Prometheus</h3>
-  <p class="category">Observability</p>
-  <p class="why">Host and container metrics for every VM in one dashboard. This is the paid-observability bill you avoid first.</p>
-  <div class="meta"><span>monitoring-vm</span><span>Replaces: Grafana Cloud / Datadog-style dashboards</span></div>
-  <a href="https://grafana.34-124-186-227.sslip.io/d/gcp-vm-overview/gcp-vm-overview" target="_blank" rel="noreferrer">Open service →</a>
-</article>
-<article class="service-card emerald">
-  <div class="card-top"><span class="dot"></span><span>Live</span></div>
-  <h3>Uptime Kuma</h3>
-  <p class="category">Uptime checks</p>
-  <p class="why">Simple HTTP/TCP/SSL monitoring and incident awareness without paying per monitor while the fleet is still small.</p>
-  <div class="meta"><span>monitoring-vm</span><span>Replaces: UptimeRobot / Pingdom / Better Stack checks</span></div>
-  <a href="https://uptime.34-124-186-227.sslip.io" target="_blank" rel="noreferrer">Open service →</a>
-</article>
-<article class="service-card cyan">
-  <div class="card-top"><span class="dot"></span><span>Live</span></div>
-  <h3>Portainer CE</h3>
-  <p class="category">Docker operations</p>
-  <p class="why">Start/restart/inspect Docker and Compose services across VMs from one open-source console.</p>
-  <div class="meta"><span>monitoring-vm</span><span>Replaces: Hosted container management dashboards</span></div>
-  <a href="https://portainer.34-124-186-227.sslip.io" target="_blank" rel="noreferrer">Open service →</a>
-</article>
-<article class="service-card rose">
-  <div class="card-top"><span class="dot"></span><span>Live</span></div>
-  <h3>Hermes Agent VM</h3>
-  <p class="category">AI operations agent</p>
-  <p class="why">Keeps agentic ops close to the infrastructure: can inspect repos, run scripts, deploy sites and manage workflows without adding another SaaS control plane.</p>
-  <div class="meta"><span>mohtasham-hermes · e2-standard-4</span><span>Replaces: Internal automation glue / operator console</span></div>
-  <a href="http://35.247.169.65" target="_blank" rel="noreferrer">Open service →</a>
-</article>
+          <div class="card-status"><span class="status-dot"></span>Live</div>
+          <div>
+            <p class="service-category">AI workspace</p>
+            <h3>CitySage Internal AI</h3>
+            <p class="service-copy">One private AI surface for the team, with Open WebUI + LiteLLM routing to Azure/Gemini. Provider keys stay server-side; model list, auth, usage and image generation are controlled centrally.</p>
+          </div>
+          <div class="service-meta">
+            <span>internal-ai-vm · e2-standard-8</span>
+            <span>ChatGPT Team / enterprise AI portals + LLM gateway tools</span>
+          </div>
+          <a href="https://chat.urbandata.my" target="_blank" rel="noreferrer">Open service</a>
+        </article>
+        <article class="service-card blue">
+          <div class="card-status"><span class="status-dot"></span>Live</div>
+          <div>
+            <p class="service-category">Customer ops</p>
+            <h3>Twenty CRM</h3>
+            <p class="service-copy">Keeps early sales/customer records in a modern CRM without buying a full SaaS CRM stack before the motion is proven.</p>
+          </div>
+          <div class="service-meta">
+            <span>CRM deployment</span>
+            <span>HubSpot / Salesforce-style CRM seats</span>
+          </div>
+          <a href="https://crm.urbandata.my/" target="_blank" rel="noreferrer">Open service</a>
+        </article>
+        <article class="service-card green">
+          <div class="card-status"><span class="status-dot"></span>Live</div>
+          <div>
+            <p class="service-category">Cloud dev environments</p>
+            <h3>Daytona</h3>
+            <p class="service-copy">Reusable remote workspaces on GCP credits; useful for agents, experiments, and reproducible dev machines without per-seat workspace spend.</p>
+          </div>
+          <div class="service-meta">
+            <span>daytona-host · e2-standard-4</span>
+            <span>Hosted cloud workspaces / dev environment platforms</span>
+          </div>
+          <a href="https://daytona.urbandata.my" target="_blank" rel="noreferrer">Open service</a>
+        </article>
+        <article class="service-card amber">
+          <div class="card-status"><span class="status-dot"></span>Live</div>
+          <div>
+            <p class="service-category">Backend platform</p>
+            <h3>Convex API + Dashboard</h3>
+            <p class="service-copy">Self-hosted backend runtime/dashboard gives control over infra, logs, data locality and experimentation while avoiding vendor lock-in during prototyping.</p>
+          </div>
+          <div class="service-meta">
+            <span>convex-dev · e2-medium</span>
+            <span>Managed backend/dev platform spend</span>
+          </div>
+          <a href="https://convex.urbandata.my" target="_blank" rel="noreferrer">Open service</a>
+        </article>
+        <article class="service-card orange">
+          <div class="card-status"><span class="status-dot"></span>Live</div>
+          <div>
+            <p class="service-category">Observability</p>
+            <h3>Grafana + Prometheus</h3>
+            <p class="service-copy">Host and container metrics for every VM in one dashboard. This is the paid-observability bill you avoid first.</p>
+          </div>
+          <div class="service-meta">
+            <span>monitoring-vm</span>
+            <span>Grafana Cloud / Datadog-style dashboards</span>
+          </div>
+          <a href="https://grafana.34-124-186-227.sslip.io/d/gcp-vm-overview/gcp-vm-overview" target="_blank" rel="noreferrer">Open service</a>
+        </article>
+        <article class="service-card emerald">
+          <div class="card-status"><span class="status-dot"></span>Live</div>
+          <div>
+            <p class="service-category">Uptime checks</p>
+            <h3>Uptime Kuma</h3>
+            <p class="service-copy">Simple HTTP/TCP/SSL monitoring and incident awareness without paying per monitor while the fleet is still small.</p>
+          </div>
+          <div class="service-meta">
+            <span>monitoring-vm</span>
+            <span>UptimeRobot / Pingdom / Better Stack checks</span>
+          </div>
+          <a href="https://uptime.34-124-186-227.sslip.io" target="_blank" rel="noreferrer">Open service</a>
+        </article>
+        <article class="service-card cyan">
+          <div class="card-status"><span class="status-dot"></span>Live</div>
+          <div>
+            <p class="service-category">Docker operations</p>
+            <h3>Portainer CE</h3>
+            <p class="service-copy">Start/restart/inspect Docker and Compose services across VMs from one open-source console.</p>
+          </div>
+          <div class="service-meta">
+            <span>monitoring-vm</span>
+            <span>Hosted container management dashboards</span>
+          </div>
+          <a href="https://portainer.34-124-186-227.sslip.io" target="_blank" rel="noreferrer">Open service</a>
+        </article>
+        <article class="service-card rose">
+          <div class="card-status"><span class="status-dot"></span>Live</div>
+          <div>
+            <p class="service-category">AI operations agent</p>
+            <h3>Hermes Agent VM</h3>
+            <p class="service-copy">Keeps agentic ops close to the infrastructure: can inspect repos, run scripts, deploy sites and manage workflows without adding another SaaS control plane.</p>
+          </div>
+          <div class="service-meta">
+            <span>mohtasham-hermes · e2-standard-4</span>
+            <span>Internal automation glue / operator console</span>
+          </div>
+          <a href="http://35.247.169.65" target="_blank" rel="noreferrer">Open service</a>
+        </article>
       </div>
     </section>
 
-    <section id="economics" class="economics">
+    <section id="economics" class="section economics">
       <div class="section-head narrow">
-        <span class="label">Why self-hosting wins here</span>
-        <h2>Free/credited compute beats early per-seat subscriptions.</h2>
-        <p>For a founder-led AI/data team, the highest-leverage move is to self-host low-risk internal tools and keep managed SaaS for things that are hard to operate or externally sensitive.</p>
+        <span class="label">Why self-hosting works here</span>
+        <h2>Use managed APIs where they matter. Own the internal control plane.</h2>
+        <p>Self-hosting is valuable when it avoids per-seat pricing, keeps AI/data workflows close to private infrastructure, and remains simple enough to operate with Docker Compose and backups.</p>
       </div>
       <div class="comparison">
-        <div class="compare-card muted">
-          <h3>SaaS-first default</h3>
+        <article>
+          <p class="compare-label">SaaS-first default</p>
+          <h3>Convenient, but cost fragments quickly.</h3>
           <ul>
-            <li>Every teammate adds another seat.</li>
-            <li>Usage grows across many disconnected products.</li>
-            <li>Data, logs, prompts and customer context scatter across vendors.</li>
-            <li>Great convenience, but bill creep shows up before product-market fit.</li>
+            <li>Every teammate or monitor can become a new subscription line.</li>
+            <li>Data, prompts, logs, and customer context scatter across vendors.</li>
+            <li>Useful for critical managed services, wasteful for simple internal tools.</li>
           </ul>
-        </div>
-        <div class="compare-card active">
-          <h3>CitySage self-hosted default</h3>
+        </article>
+        <article class="highlight-card">
+          <p class="compare-label">CitySage default</p>
+          <h3>Shared infra, less bill creep, more control.</h3>
           <ul>
-            <li>Use GCP startup credits for shared infrastructure.</li>
-            <li>Centralize observability and access through one command center.</li>
-            <li>Keep AI/data workflows closer to private datasets and models.</li>
-            <li>Pay for managed APIs where they matter; self-host the control plane.</li>
+            <li>GCP credits fund shared VM capacity instead of per-seat SaaS.</li>
+            <li>Observability and operations live behind one command center.</li>
+            <li>Open-source components keep migration paths open.</li>
           </ul>
-        </div>
+        </article>
       </div>
-      <div class="metric-row">
+      <div class="rule-row">
         <div><span>Best to self-host</span><strong>Internal tools</strong></div>
-        <div><span>Best to keep managed</span><strong>Email · payments · customer auth</strong></div>
-        <div><span>Decision rule</span><strong>Control + low ops risk</strong></div>
+        <div><span>Keep managed</span><strong>Email · payments · customer auth</strong></div>
+        <div><span>Rule</span><strong>Control + low ops risk</strong></div>
       </div>
     </section>
 
-    <section id="principles" class="principles">
+    <section id="principles" class="section principles">
       <div class="section-head narrow">
         <span class="label">Operating principles</span>
-        <h2>Self-hosting is good when it increases control without creating hidden ops debt.</h2>
+        <h2>Good self-hosting should feel calm, not like a second startup.</h2>
       </div>
       <div class="principle-grid">
-        <article><b>01</b><h3>Own the boring control plane</h3><p>Monitoring, uptime, Docker ops, CRM and AI gateway are strategic enough to control, but simple enough to run on VMs.</p></article>
-        <article><b>02</b><h3>Spend credits before cash</h3><p>GCP startup credits convert fixed cloud capacity into avoided per-seat SaaS subscriptions.</p></article>
-        <article><b>03</b><h3>Keep data closer</h3><p>Prompts, traces, customer records and backend state stay inside infrastructure you can inspect and back up.</p></article>
-        <article><b>04</b><h3>Preserve optionality</h3><p>Docker Compose, Caddy and open-source tools keep migration paths open if credits, pricing or requirements change.</p></article>
+        <article><b>01</b><h3>Own the boring control plane</h3><p>Monitoring, uptime, Docker ops, CRM, and AI gateway are strategic enough to control, but simple enough to operate.</p></article>
+        <article><b>02</b><h3>Spend credits before cash</h3><p>GCP startup credits convert fixed compute into avoided recurring SaaS subscriptions.</p></article>
+        <article><b>03</b><h3>Keep data closer</h3><p>Prompts, traces, customer records, and backend state stay inside infrastructure you can inspect and back up.</p></article>
+        <article><b>04</b><h3>Preserve optionality</h3><p>Docker Compose, Caddy, and open-source tools keep the stack portable when pricing or requirements change.</p></article>
       </div>
     </section>
   </main>
