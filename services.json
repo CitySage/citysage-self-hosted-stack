@@ -1,0 +1,82 @@
+[
+  {
+    "name": "CitySage Internal AI",
+    "url": "https://chat.urbandata.my",
+    "host": "internal-ai-vm \u00b7 e2-standard-8",
+    "category": "AI workspace",
+    "replaces": "ChatGPT Team / enterprise AI portals + LLM gateway tools",
+    "why": "One private AI surface for the team, with Open WebUI + LiteLLM routing to Azure/Gemini. Provider keys stay server-side; model list, auth, usage and image generation are controlled centrally.",
+    "status": "Live",
+    "accent": "violet"
+  },
+  {
+    "name": "Twenty CRM",
+    "url": "https://crm.urbandata.my/",
+    "host": "CRM deployment",
+    "category": "Customer ops",
+    "replaces": "HubSpot / Salesforce-style CRM seats",
+    "why": "Keeps early sales/customer records in a modern CRM without buying a full SaaS CRM stack before the motion is proven.",
+    "status": "Live",
+    "accent": "blue"
+  },
+  {
+    "name": "Daytona",
+    "url": "https://daytona.urbandata.my",
+    "host": "daytona-host \u00b7 e2-standard-4",
+    "category": "Cloud dev environments",
+    "replaces": "Hosted cloud workspaces / dev environment platforms",
+    "why": "Reusable remote workspaces on GCP credits; useful for agents, experiments, and reproducible dev machines without per-seat workspace spend.",
+    "status": "Live",
+    "accent": "green"
+  },
+  {
+    "name": "Convex API + Dashboard",
+    "url": "https://convex.urbandata.my",
+    "host": "convex-dev \u00b7 e2-medium",
+    "category": "Backend platform",
+    "replaces": "Managed backend/dev platform spend",
+    "why": "Self-hosted backend runtime/dashboard gives control over infra, logs, data locality and experimentation while avoiding vendor lock-in during prototyping.",
+    "status": "Live",
+    "accent": "amber"
+  },
+  {
+    "name": "Grafana + Prometheus",
+    "url": "https://grafana.34-124-186-227.sslip.io/d/gcp-vm-overview/gcp-vm-overview",
+    "host": "monitoring-vm",
+    "category": "Observability",
+    "replaces": "Grafana Cloud / Datadog-style dashboards",
+    "why": "Host and container metrics for every VM in one dashboard. This is the paid-observability bill you avoid first.",
+    "status": "Live",
+    "accent": "orange"
+  },
+  {
+    "name": "Uptime Kuma",
+    "url": "https://uptime.34-124-186-227.sslip.io",
+    "host": "monitoring-vm",
+    "category": "Uptime checks",
+    "replaces": "UptimeRobot / Pingdom / Better Stack checks",
+    "why": "Simple HTTP/TCP/SSL monitoring and incident awareness without paying per monitor while the fleet is still small.",
+    "status": "Live",
+    "accent": "emerald"
+  },
+  {
+    "name": "Portainer CE",
+    "url": "https://portainer.34-124-186-227.sslip.io",
+    "host": "monitoring-vm",
+    "category": "Docker operations",
+    "replaces": "Hosted container management dashboards",
+    "why": "Start/restart/inspect Docker and Compose services across VMs from one open-source console.",
+    "status": "Live",
+    "accent": "cyan"
+  },
+  {
+    "name": "Hermes Agent VM",
+    "url": "http://35.247.169.65",
+    "host": "mohtasham-hermes \u00b7 e2-standard-4",
+    "category": "AI operations agent",
+    "replaces": "Internal automation glue / operator console",
+    "why": "Keeps agentic ops close to the infrastructure: can inspect repos, run scripts, deploy sites and manage workflows without adding another SaaS control plane.",
+    "status": "Live",
+    "accent": "rose"
+  }
+]
